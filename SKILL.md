@@ -19,7 +19,8 @@ description: 主要なAI検索エンジン（Google AIモード/AIO, ChatGPT, Ge
 - **Playwright MCPプラグイン**: ブラウザ操作に必要です。
 - **jq**: CSVエクスポートに使用します（`brew install jq` 等）。
 - **Googleログイン**: Gemini Webを対象にする場合、PlaywrightブラウザでGoogleアカウントにログインしている必要があります。
-- **gog CLI** (任意): Google Sheetsへのエクスポートを行う場合に必要です。
+- **Google SA wrapper** (任意): Google Sheetsへのエクスポートを行う場合は
+  `scripts/run_with_sa_token.sh` 経由で一時SA tokenを注入します。
 
 ## コマンド
 
@@ -35,6 +36,7 @@ description: 主要なAI検索エンジン（Google AIモード/AIO, ChatGPT, Ge
 5. 成功時は `raw/observations.jsonl`、`raw_text/{observation_id}.txt`、`response_text_hash`、必要に応じてscreenshot/citationを保存する。
 6. 失敗時はエラー状態を記録し、次の観測へ進む。
 7. ブランド/競合マッチング、Markdown report、CSV、必要時Google Sheets更新を行う。
+   Sheets更新は `scripts/run_with_sa_token.sh` で実行し、人間OAuth/ADCへ依存しない。
 8. `reporting.md` のRun Summary形式でユーザーへ報告する。
 
 ## Guardrails
@@ -42,6 +44,8 @@ description: 主要なAI検索エンジン（Google AIモード/AIO, ChatGPT, Ge
 - `output.dir` が配布先（`.claude/skills/...` 等）と一致する場合は書き込み拒否。必ずユーザーワークスペース配下へ解決する。
 - device-aware targetは `google_aio` のみ。その他targetは `sp` 指定があってもdesktop固定で1回実行する。
 - Google Sheetsの派生タブはraw JSONLのみを入力に毎run全置換し、手編集しない。
+- Google Sheets更新は、SA共有済みSheetだけを対象にする。SA未共有/個人Drive系は
+  blockerとして報告し、人間OAuthへ暗黙fallbackしない。
 - AI Mode (`google_ai_mode`) は queries軸なので、プロンプト軸のタブとは分離する。
 - Sheetsのキャノニカルタブは `read+merge+sort+replace` 方式を推奨。`append` だと空行や順序崩れが起きる。
 
