@@ -144,7 +144,16 @@ outputs/
 
 ### Google Sheetsへの出力（任意）
 
-`config.yaml` で `output.sheets.enabled: true` にすると、Google Sheetsにも出力できます。gog CLI（Google API向けCLIツール）のインストールが別途必要です。
+`config.yaml` で `output.sheets.enabled: true` にすると、Google Sheetsにも出力できます。
+Prairieの定期運用では人間OAuth/ADCではなく、`scripts/run_with_sa_token.sh` 経由で
+1PasswordのService Accountから一時tokenを作って実行します。
+
+```bash
+./scripts/run_with_sa_token.sh scripts/push_to_6tabs.py
+```
+
+対象Sheetは `ga4-kpi-agent@prairie-card-production-391618.iam.gserviceaccount.com`
+に共有されている必要があります。個人DriveやSA未共有Sheetは明示的なblockerとして扱います。
 
 ## 注意事項
 
