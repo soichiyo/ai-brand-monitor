@@ -8,7 +8,7 @@ REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 STUDIO_ROOT="${STUDIO_ROOT:-$(cd "$SCRIPT_DIR/../../.." && pwd)}"
 GOOGLE_SA_WRAPPER="${GOOGLE_SA_WRAPPER:-$STUDIO_ROOT/repos/prairie-kpi-agent/scripts/with-google-sa.sh}"
 
-export GOOGLE_SA_OP_PATH="${GOOGLE_SA_OP_PATH:-${SA_OP_PATH:-op://Development/google-sa-ga4-kpi/credential}}"
+export GOOGLE_SA_OP_PATH="${GOOGLE_SA_OP_PATH:-${SA_OP_PATH:-op://Work - Prairie/google-sa-ga4-kpi/credential}}"
 export GOOGLE_SA_EMAIL="${GOOGLE_SA_EMAIL:-${SA_EMAIL:-ga4-kpi-agent@prairie-card-production-391618.iam.gserviceaccount.com}}"
 export GOOGLE_SA_SCOPES="${GOOGLE_SA_SCOPES:-${SHEETS_SCOPE:-https://www.googleapis.com/auth/spreadsheets,https://www.googleapis.com/auth/drive.readonly}}"
 
